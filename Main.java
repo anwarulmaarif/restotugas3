@@ -2,13 +2,6 @@ package restotugas3;
 
 import java.util.Scanner;
 
-/**
- * Kelas Driver Utama Aplikasi Restoran V3 Berbasis OOP Lengkap.
- * 
- * 
- * Dilengkapi validasi EXCEPTION HANDLING (try-catch) pada akses indeks array
- * menu.
- */
 public class Main {
     private static Menu pengelolaMenu = new Menu();
     private static Scanner input = new Scanner(System.in);

@@ -85,14 +85,16 @@ public class Menu {
 
                 String kategori = token[0];
                 String nama = token[1];
-                double harga = Double.parseDouble(token[2]);
 
-                if (kategori.equals("MAKANAN")) {
+                if (kategori.equals("MAKANAN") && token.length >= 4) {
+                    double harga = Double.parseDouble(token[2]);
                     listMenu.add(new Makanan(nama, harga, token[3]));
-                } else if (kategori.equals("MINUMAN")) {
+                } else if (kategori.equals("MINUMAN") && token.length >= 4) {
+                    double harga = Double.parseDouble(token[2]);
                     listMenu.add(new Minuman(nama, harga, token[3]));
-                } else if (kategori.equals("DISKON")) {
-                    listMenu.add(new Diskon(nama, harga)); // Token 2 pada diskon adalah besar diskon
+                } else if (kategori.equals("DISKON") && token.length >= 3) {
+                    double besarDiskon = Double.parseDouble(token[2]);
+                    listMenu.add(new Diskon(nama, besarDiskon));
                 }
             }
         } catch (IOException | NumberFormatException e) {
